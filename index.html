@@ -4,29 +4,106 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReplySet: AI setter for cold email replies</title>
 <meta name="description" content="ReplySet is an AI setter that answers your cold email replies. Live in 7 days or you don't pay.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getreplyset.com/">
+<meta property="og:title" content="ReplySet: AI setter for cold email replies">
+<meta property="og:description" content="Live in 7 days or you don't pay.">
+<meta property="og:image" content="https://getreplyset.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#141414;font:20px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:56px 16px 72px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 h1{font-size:clamp(44px,11vw,88px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 28px;text-wrap:balance}
 h2{font-size:28px;letter-spacing:-.01em;margin:64px 0 12px}
 p{margin:0 0 14px}
 .lead{font-size:clamp(22px,4.6vw,30px);line-height:1.3}
 .lead b{display:block}
-.btn{display:inline-block;margin-top:28px;border:4px solid #141414;border-radius:60px;padding:14px 34px;font-weight:800;font-size:24px;color:#141414;text-decoration:none}
+.btn{display:inline-block;margin-top:28px;border:4px solid #141414;border-radius:60px;padding:14px 34px;font-weight:800;font-size:24px;color:#141414;text-decoration:none;background:#fff}
 .btn:hover,.btn:focus-visible{background:#141414;color:#fff}
 ol{margin:0;padding-left:1.2em}
 li{margin:0 0 10px}
-footer{margin-top:72px;padding-top:20px;border-top:2px solid #141414;font-size:16px}
+footer{margin-top:72px;padding:20px 0 72px;border-top:2px solid #141414;font-size:16px}
 footer a{color:#141414}
-.brand{font-weight:800;font-size:24px;letter-spacing:-.02em;margin:0 0 56px}
+.hand{font-family:"Marker Felt","Chalkboard SE","Comic Sans MS",cursive;font-weight:400;letter-spacing:0}
+
+.top{padding-top:40px;padding-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:-.02em;margin:0 0 48px}
+.brand img{width:76px;height:auto;display:block}
+
+.facts{border-top:2px solid #141414;margin-top:40px;padding-top:44px}
+.facts h2{margin:0 0 28px;font-size:clamp(34px,7vw,56px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.nums{display:grid;gap:28px;margin:0 0 18px}
+.num b{display:block;font-size:clamp(64px,17vw,104px);line-height:.95;letter-spacing:-.04em;font-weight:800}
+.num span{display:block;margin-top:8px;font-size:clamp(19px,4.4vw,22px);line-height:1.3}
+.src{font-size:15px;color:#555;margin:0 0 44px}
+.flow h3{margin:44px 0 6px;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.row{margin:22px 0 0}
+.row>small{display:block;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.chain{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.box{position:relative;border:4px solid #141414;border-radius:16px;padding:12px 14px;font-weight:800;font-size:19px;line-height:1.2;background:#fff}
+.box i{display:block;font-style:normal;font-weight:400;font-size:16px;margin-top:3px}
+.box.dead{border-style:dashed;color:#777;border-color:#999}
+.box.us{background:#FFF6D6}
+.tag{position:absolute;right:10px;top:-16px;background:#141414;color:#fff;font-size:17px;line-height:1;padding:5px 10px 6px;border-radius:20px;transform:rotate(3deg);font-weight:400}
+.arr{align-self:center;font-weight:800;font-size:26px;line-height:1.1;transform:rotate(90deg)}
+.sum{margin:22px 0 40px;font-size:clamp(19px,4.4vw,22px);line-height:1.35}
+@media (min-width:700px){.chain{flex-direction:row;align-items:stretch}.box{flex:1}.arr{transform:none;padding:0 8px}}
+.fix{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;background:#FFF6D6;border:4px solid #141414;border-radius:22px;padding:20px 22px}
+.fix p{margin:0;font-size:clamp(20px,4.6vw,26px);line-height:1.3;font-weight:800}
+.bun{position:relative;width:min(72%,260px)}
+.bun img{display:block;width:100%;height:auto}
+.bun img+img{position:absolute;left:0;bottom:0;opacity:0;animation:boil 1.6s steps(1) infinite}
+@keyframes boil{50%{opacity:1}}
+.bun img:first-child{animation:boilA 1.6s steps(1) infinite}
+@keyframes boilA{50%{opacity:0}}
+@media (min-width:700px){.fix{flex-direction:row;text-align:left;gap:28px}.bun{flex:0 0 260px;width:auto}.top{padding-top:56px}.nums{grid-template-columns:repeat(3,1fr);gap:24px}.num b{font-size:84px}}
+@media (prefers-reduced-motion:reduce){.bun img{animation:none!important}}
 </style>
-<main>
-<p class="brand">ReplySet</p>
+
+<div class="wrap top">
+<p class="brand"><img src="/assets/bunny-a.png" width="760" height="613" alt="">ReplySet</p>
 <h1>More replies than you can get to?</h1>
 <p class="lead">My AI setter gets each one answered.<b>Live in 7 days or you don't pay.</b></p>
 <a class="btn" href="/book/">Book a call</a>
+</div>
 
+<div class="wrap">
+<section class="facts">
+<h2>A slow answer loses the lead.</h2>
+<div class="nums">
+<div class="num"><b>7x</b><span>Firms that answered a new lead inside an hour were nearly 7 times as likely to get a real conversation as firms that waited an hour longer.</span></div>
+<div class="num"><b>42 hrs</b><span>That is how long the average firm took to answer.</span></div>
+<div class="num"><b>64 hrs</b><span>That is how long a reply waits if it lands at 5 pm on Friday and you open your inbox at 9 am on Monday.</span></div>
+</div>
+<p class="src">The first two numbers are from a Harvard Business Review study of 2,241 US firms in 2011. It measured leads from websites, not cold email replies. The third is plain arithmetic.</p>
+<div class="flow">
+<h3>Where ReplySet sits.</h3>
+<div class="row"><small>Without it</small>
+<div class="chain">
+<div class="box">A lead replies</div><span class="arr">&rarr;</span>
+<div class="box dead">It sits<i>hours, or a whole weekend</i></div><span class="arr">&rarr;</span>
+<div class="box dead">The lead goes cold</div>
+</div></div>
+<div class="row"><small>With it</small>
+<div class="chain">
+<div class="box">A lead replies</div><span class="arr">&rarr;</span>
+<div class="box us"><span class="tag hand">ReplySet</span>An answer is written<i>as the reply comes in</i></div><span class="arr">&rarr;</span>
+<div class="box">A call gets booked</div><span class="arr">&rarr;</span>
+<div class="box">You close it</div>
+</div></div>
+<p class="sum">You already pay to get each reply. A faster answer gives each of them a better chance of becoming a call, and that repeats with every reply you get, every week you send.</p>
+</div>
+<div class="fix">
+<div class="bun"><img src="/assets/bunny-a.png" width="760" height="613" alt=""><img src="/assets/bunny-b.png" width="760" height="622" alt=""></div>
+<p>The setter writes an answer to each reply as it comes in, so a plain yes gets your booking link straight away.</p>
+</div>
+</section>
+</div>
+
+<div class="wrap">
 <h2>How it works</h2>
 <ol>
 <li>You give me access and your booking link.</li>
@@ -44,5 +121,6 @@ footer a{color:#141414}
 <a class="btn" href="/book/">Book a call</a>
 
 <footer>ReplySet · <a href="mailto:hello@getreplyset.com">hello@getreplyset.com</a> · <a href="privacy/">Privacy</a></footer>
-</main>
+</div>
+
 </html>
