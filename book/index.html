@@ -15,7 +15,12 @@ p{margin:0 0 14px}
 .lead{font-size:clamp(22px,4.6vw,28px);line-height:1.3}
 ul{margin:0 0 28px;padding-left:1.2em}
 li{margin:0 0 8px}
-.cal{border:2px solid #141414;border-radius:16px;overflow:hidden;margin:28px 0 20px}
+.cal{position:relative;border:2px solid #141414;border-radius:16px;overflow:hidden;margin:28px 0 20px}
+.load{position:absolute;inset:0;z-index:2;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:18px;pointer-events:none;transition:opacity .25s}
+.load.done{opacity:0}
+.spin{width:44px;height:44px;border:4px solid #d9d9d9;border-top-color:#141414;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 .calendly-inline-widget{min-width:288px;height:720px}
 .small{font-size:16px}
 footer{margin-top:72px;padding-top:20px;border-top:2px solid #141414;font-size:16px}
@@ -34,13 +39,19 @@ a{color:#141414}
 </ul>
 
 <div class="cal">
+<div class="load" id="load" role="status"><div class="spin"></div><span>Loading the calendar</span></div>
 <div class="calendly-inline-widget" data-url="https://calendly.com/replyset/30min?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=141414"></div>
 </div>
-<noscript><p><a href="https://calendly.com/replyset/30min">Open the calendar</a></p></noscript>
+<noscript><style>.load{display:none}</style><p><a href="https://calendly.com/replyset/30min">Open the calendar</a></p></noscript>
 <p class="small">Calendar not showing? <a href="https://calendly.com/replyset/30min?hide_event_type_details=1">Open it in a new page.</a></p>
 <p class="small">After you book, <a href="/booked/">read what the call covers.</a></p>
 
 <footer>ReplySet · <a href="mailto:hello@getreplyset.com">hello@getreplyset.com</a> · <a href="/privacy/">Privacy</a></footer>
 </main>
+<script>
+(function(){var l=document.getElementById('load');function hide(){if(l){l.classList.add('done');setTimeout(function(){l.remove()},300);l=null}}
+window.addEventListener('message',function(e){if(/calendly\.com$/.test(e.origin)&&e.data&&/^calendly\./.test(e.data.event||''))hide()});
+setTimeout(hide,10000)})();
+</script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </html>
